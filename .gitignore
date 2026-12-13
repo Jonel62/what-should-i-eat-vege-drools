@@ -1,0 +1,14 @@
+# Pliki generowane przy kompilacji
+/target/
+/bin/
+*.class
+
+# Lokalne pliki Eclipse
+/.metadata/
+/.classpath
+/.project
+/.settings/
+
+# Logi i pliki macOS
+*.log
+.DS_Store
