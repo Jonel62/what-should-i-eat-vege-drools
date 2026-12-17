@@ -7,13 +7,40 @@ import java.util.LinkedHashMap
 global DialogView widok
 
 declare enum Cecha
-    POBYT_W_JAPONII("Jesteś w Japonii?"),
-    BRAKUJE_MIESA("Brakuje Ci mięsa?"),
+    POBYT_W_JAPONII("Czy jesteś w Japonii?"),
+    BRAKUJE_MIESA("Czy tęsknisz za mięsem?"),
     LATO("Czy jest lato?"),
-    SWIETO_DZIEKCZYNIENIA("Czy dziś jest Święto Dziękczynienia?"),
+    SWIETO_DZIEKCZYNIENIA("Czy jest Święto Dziękczynienia?"),
     PRZESZKADZA_ZAPACH_SIARKI("Czy przeszkadza Ci zapach siarki w moczu?"),
-    HALLOWEEN("Czy dziś jest Halloween?"),
-    SLABY_WZROK("Masz słaby wzrok?");
+    HALLOWEEN("Czy jest Halloween?"),
+    SLABY_WZROK("Czy masz słaby wzrok?"),
+    WIECZOR_MEKSYKANSKI("Czy robisz „meksykański wieczór”?"),
+    GLEBOKIE_POLUDNIE_USA("Czy jesteś na głębokim Południu (USA)?"),
+    POPEYE("Czy jesteś marynarzem Popeye?"),
+    PIWO_CORONA_W_SAMOCHODZIE("Czy masz w samochodzie piwo Corona?"),
+    UNIKANIE_LEKARZA("Czy chcesz trzymać lekarza z daleka?"),
+    WINA_PSA("Czy zrzucisz winę za „to” na psa?"),
+    SZEF_KUCHNI("Czy jesteś szefem kuchni?"),
+    SMAK_ZIEMI("Czy lubisz smak ziemi?"),
+    MAJONEZ("Czy lubisz majonez?"),
+    REGULARNE_TRAWIENIE("Czy potrzebujesz się „uregulować” (na trawienie)?"),
+    POBYT_NA_HAWAJACH("Czy jesteś na Hawajach?"),
+    RODZINA_SIMPSONOW("Czy jesteś jednym z Simpsonów?"),
+    UTRATA_ROZMIAROW("Czy próbujesz zrzucić „parę” rozmiarów?"),
+    MAMA_GOTUJE("Czy gotuje Twoja mama?"),
+    DOBRA_MAMA("Czy stara się wyjść na „dobrą” mamę?"),
+    SMOOTHIE("Czy robisz smoothie?"),
+    WYCISKARKA("Czy masz wyciskarkę do soków?"),
+    WIARA_W_SZUM("Czy wierzysz w ten cały szum (hype)?"),
+    KONIEC_ZYCIA("Czy zbliżasz się do końca swojego życia?"),
+    FOOD_NETWORK("Czy oglądasz programy kulinarne (Food Network)?"),
+    SZYBKA_PRZEKASKA("Czy potrzebujesz szybkiej przekąski?"),
+    RANDKA("Czy jesteś na randce?"),
+    ROZPOZNAJE_PRODUKT("Czy wiesz, co to jest?\nRabarbar"),
+    NAJLEPSZY_OWOC("Czy chcesz najlepszy owoc na świecie?"),
+    NAJLEPSZE_WARZYWO("Czy chcesz najlepsze warzywo na świecie?"),
+    PRZEDSIEBIORCZA_MLODZIEZ("Czy jesteś przedsiębiorczym młodym człowiekiem?"),
+    SOS_DO_MAKARONU("Czy robisz sos do makaronu?");
 
     pytanie : String
 end

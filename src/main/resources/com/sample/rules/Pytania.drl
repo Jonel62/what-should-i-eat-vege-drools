@@ -258,14 +258,13 @@ then
     zapytaj(widok, Cecha.RANDKA);
 end
 
-rule "Rozpoznawanie produktu ze zdjęcia"
+rule "Pytanie o znajomość rabarbaru"
 when
     Odpowiedz(cecha == Cecha.SZYBKA_PRZEKASKA, wybor == Wybor.NIE)
     Odpowiedz(cecha == Cecha.RANDKA, wybor == Wybor.NIE)
     not Odpowiedz(cecha == Cecha.ROZPOZNAJE_PRODUKT)
 then
     zapytaj(widok, Cecha.ROZPOZNAJE_PRODUKT);
-    widok.illustration("/images/rabarbar.png");
 end
 
 rule "Pytanie o najlepszy owoc"

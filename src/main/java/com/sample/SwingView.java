@@ -84,17 +84,6 @@ final class SwingView extends JPanel implements DialogView {
     public void result(List<String> items) {
         reset(UI.getString("result"));
         content.setText(String.join("\n", items));
-        showRetry();
-    }
-
-    @Override
-    public void message(String text) {
-        reset(UI.getString("demo"));
-        content.setText(text);
-        showRetry();
-    }
-
-    private void showRetry() {
         restart.setText(UI.getString("again"));
         actions.add(restart);
     }

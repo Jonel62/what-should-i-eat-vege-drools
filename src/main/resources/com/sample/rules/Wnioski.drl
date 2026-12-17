@@ -13,42 +13,241 @@ rule "Zamienniki mięsa"
 when
     Odpowiedz(cecha == Cecha.BRAKUJE_MIESA, wybor == Wybor.TAK)
 then
-    insert(new Rekomendacja(Arrays.asList("Grzyby portobello", "Bakłażan")));
+    insert(new Rekomendacja(Arrays.asList("Grzyb portobello", "Bakłażan")));
 end
 
 rule "Letnie owoce"
 when
     Odpowiedz(cecha == Cecha.LATO, wybor == Wybor.TAK)
 then
-    insert(new Rekomendacja(Arrays.asList("Melon kantalupa", "Melon miodowy", "Arbuz")));
+    insert(new Rekomendacja(Arrays.asList("Kantalupa", "Melon miodowy", "Arbuz")));
 end
 
 rule "Produkty na Święto Dziękczynienia"
 when
     Odpowiedz(cecha == Cecha.SWIETO_DZIEKCZYNIENIA, wybor == Wybor.TAK)
 then
-    insert(new Rekomendacja(Arrays.asList("Bataty", "Żurawina")));
+    insert(new Rekomendacja(Arrays.asList("Żurawina", "Słodki ziemniak (batat)")));
 end
 
-rule "Szparagi przy tolerancji zapachu siarki"
+rule "Zielona fasolka przy tolerancji zapachu siarki"
 when
     Odpowiedz(cecha == Cecha.PRZESZKADZA_ZAPACH_SIARKI, wybor == Wybor.NIE)
 then
-    insert(new Rekomendacja(Arrays.asList("Szparagi")));
+    insert(new Rekomendacja(Arrays.asList("Zielona fasolka")));
 end
 
-rule "Dynie na Halloween"
+rule "Warzywa na Halloween"
 when
     Odpowiedz(cecha == Cecha.HALLOWEEN, wybor == Wybor.TAK)
 then
-    insert(new Rekomendacja(Arrays.asList("Dynia zwyczajna", "Dynia piżmowa")));
+    insert(new Rekomendacja(Arrays.asList("Kabaczek", "Dynia")));
 end
 
-rule "Marchew przy słabym wzroku"
+rule "Marchewki przy słabym wzroku"
 when
     Odpowiedz(cecha == Cecha.SLABY_WZROK, wybor == Wybor.TAK)
 then
-    insert(new Rekomendacja(Arrays.asList("Marchew")));
+    insert(new Rekomendacja(Arrays.asList("Marchewki")));
+end
+
+rule "Składniki na meksykański wieczór"
+when
+    Odpowiedz(cecha == Cecha.WIECZOR_MEKSYKANSKI, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Kolendra", "Jalapeño", "Kolorowa papryka", "Awokado")));
+end
+
+rule "Warzywa z Południa USA"
+when
+    Odpowiedz(cecha == Cecha.GLEBOKIE_POLUDNIE_USA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Okra", "Kapusta")));
+end
+
+rule "Szpinak dla Popeye"
+when
+    Odpowiedz(cecha == Cecha.POPEYE, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Szpinak")));
+end
+
+rule "Limonka do piwa Corona"
+when
+    Odpowiedz(cecha == Cecha.PIWO_CORONA_W_SAMOCHODZIE, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Limonka")));
+end
+
+rule "Jabłko na zdrowie"
+when
+    Odpowiedz(cecha == Cecha.UNIKANIE_LEKARZA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Jabłko")));
+end
+
+rule "Warzywa gdy można obwinić psa"
+when
+    Odpowiedz(cecha == Cecha.WINA_PSA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Kapusta", "Rzodkiewka", "Kalafior")));
+end
+
+rule "Składniki dla szefa kuchni"
+when
+    Odpowiedz(cecha == Cecha.SZEF_KUCHNI, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Szalotka", "Cebula", "Imbir")));
+end
+
+rule "Buraki o ziemistym smaku"
+when
+    Odpowiedz(cecha == Cecha.SMAK_ZIEMI, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Buraki")));
+end
+
+rule "Karczoch do majonezu"
+when
+    Odpowiedz(cecha == Cecha.MAJONEZ, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Karczoch")));
+end
+
+rule "Suszone śliwki na trawienie"
+when
+    Odpowiedz(cecha == Cecha.REGULARNE_TRAWIENIE, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Suszone śliwki")));
+end
+
+rule "Kokos na Hawajach"
+when
+    Odpowiedz(cecha == Cecha.POBYT_NA_HAWAJACH, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Kokos")));
+end
+
+rule "Papka Małej Lisy dla Simpsonów"
+when
+    Odpowiedz(cecha == Cecha.RODZINA_SIMPSONOW, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Papka Małej Lisy (Li’l Lisa Slurry)")));
+end
+
+rule "Produkty przy zmianie rozmiaru"
+when
+    Odpowiedz(cecha == Cecha.UTRATA_ROZMIAROW, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Seler", "Ziemniaki", "Grejpfrut")));
+end
+
+rule "Brukselka i brokuły gdy mama chce dobrze wypaść"
+when
+    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.TAK)
+    Odpowiedz(cecha == Cecha.DOBRA_MAMA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Brukselka", "Brokuły")));
+end
+
+rule "Fasolka i ziemniaki gdy mama nie próbuje zaimponować"
+when
+    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.TAK)
+    Odpowiedz(cecha == Cecha.DOBRA_MAMA, wybor == Wybor.NIE)
+then
+    insert(new Rekomendacja(Arrays.asList("Fasolka", "Ziemniaki")));
+end
+
+rule "Owoce do smoothie"
+when
+    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.SMOOTHIE, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Owoce jagodowe", "Kiwi")));
+end
+
+rule "Owoce do wyciskarki"
+when
+    Odpowiedz(cecha == Cecha.WYCISKARKA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Papaja", "Pomarańcza", "Ananas", "Gujawa")));
+end
+
+rule "Modny granat"
+when
+    Odpowiedz(cecha == Cecha.WIARA_W_SZUM, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Granat")));
+end
+
+rule "Grzyb dający dodatkowe życie"
+when
+    Odpowiedz(cecha == Cecha.KONIEC_ZYCIA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Grzyb 1-UP (dodatkowe życie)")));
+end
+
+rule "Produkty dla widzów Food Network"
+when
+    Odpowiedz(cecha == Cecha.FOOD_NETWORK, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Cebula", "Czosnek")));
+end
+
+rule "Owoce na szybką przekąskę"
+when
+    Odpowiedz(cecha == Cecha.SZYBKA_PRZEKASKA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Mandarynka", "Gruszka", "Brzoskwinia", "Banan")));
+end
+
+rule "Owoce na randkę"
+when
+    Odpowiedz(cecha == Cecha.RANDKA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Truskawki", "Wiśnie", "Winogrona", "Mango")));
+end
+
+rule "Rozpoznany rabarbar"
+when
+    Odpowiedz(cecha == Cecha.ROZPOZNAJE_PRODUKT, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Rabarbar")));
+end
+
+rule "Najlepszy owoc"
+when
+    Odpowiedz(cecha == Cecha.NAJLEPSZY_OWOC, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Figi")));
+end
+
+rule "Najlepsze warzywo"
+when
+    Odpowiedz(cecha == Cecha.NAJLEPSZE_WARZYWO, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Mini kukurydza")));
+end
+
+rule "Cytryna dla młodego przedsiębiorcy"
+when
+    Odpowiedz(cecha == Cecha.PRZEDSIEBIORCZA_MLODZIEZ, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Cytryna")));
+end
+
+rule "Składniki sosu do makaronu"
+when
+    Odpowiedz(cecha == Cecha.SOS_DO_MAKARONU, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Pomidory", "Grzyby")));
+end
+
+rule "Warzywa gdy nie powstaje sos do makaronu"
+when
+    Odpowiedz(cecha == Cecha.SOS_DO_MAKARONU, wybor == Wybor.NIE)
+then
+    insert(new Rekomendacja(Arrays.asList("Groszek", "Ogórek")));
 end
 
 rule "Pokaż rekomendację"
@@ -56,11 +255,4 @@ when
     Rekomendacja($produkty : produkty)
 then
     widok.result($produkty);
-end
-
-rule "Koniec prototypu"
-when
-    Odpowiedz(cecha == Cecha.SLABY_WZROK, wybor == Wybor.NIE)
-then
-    widok.message("Dalsza część tej ścieżki nie jest jeszcze dostępna.");
 end
