@@ -7,7 +7,7 @@ then
     zapytaj(widok, Cecha.POBYT_W_JAPONII);
 end
 
-rule "Pytanie o mięso poza Japonią"
+rule "Pytanie o mięso"
 when
     Odpowiedz(cecha == Cecha.POBYT_W_JAPONII, wybor == Wybor.NIE)
     not Odpowiedz(cecha == Cecha.BRAKUJE_MIESA)
@@ -42,7 +42,7 @@ then
     zapytaj(widok, Cecha.PRZESZKADZA_ZAPACH_SIARKI);
 end
 
-rule "Halloween po wykluczeniu szparagów"
+rule "Pytanie o Halloween przy nietolerancji zapachu siarki"
 when
     Odpowiedz(cecha == Cecha.SWIETO_DZIEKCZYNIENIA, wybor == Wybor.NIE)
     Odpowiedz(cecha == Cecha.PRZESZKADZA_ZAPACH_SIARKI, wybor == Wybor.TAK)
@@ -51,11 +51,255 @@ then
     zapytaj(widok, Cecha.HALLOWEEN);
 end
 
-rule "Pytanie o wzrok po wykluczeniu szparagów i dyni"
+rule "Pytanie o wzrok poza Halloween"
 when
     Odpowiedz(cecha == Cecha.PRZESZKADZA_ZAPACH_SIARKI, wybor == Wybor.TAK)
     Odpowiedz(cecha == Cecha.HALLOWEEN, wybor == Wybor.NIE)
     not Odpowiedz(cecha == Cecha.SLABY_WZROK)
 then
     zapytaj(widok, Cecha.SLABY_WZROK);
+end
+
+rule "Pytanie o meksykański wieczór"
+when
+    Odpowiedz(cecha == Cecha.HALLOWEEN, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.SLABY_WZROK, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.WIECZOR_MEKSYKANSKI)
+then
+    zapytaj(widok, Cecha.WIECZOR_MEKSYKANSKI);
+end
+
+rule "Pobyt na Południu USA"
+when
+    Odpowiedz(cecha == Cecha.SLABY_WZROK, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.WIECZOR_MEKSYKANSKI, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.GLEBOKIE_POLUDNIE_USA)
+then
+    zapytaj(widok, Cecha.GLEBOKIE_POLUDNIE_USA);
+end
+
+rule "Pytanie o Popeye"
+when
+    Odpowiedz(cecha == Cecha.WIECZOR_MEKSYKANSKI, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.GLEBOKIE_POLUDNIE_USA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.POPEYE)
+then
+    zapytaj(widok, Cecha.POPEYE);
+end
+
+rule "Pytanie o piwo Corona w samochodzie"
+when
+    Odpowiedz(cecha == Cecha.GLEBOKIE_POLUDNIE_USA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.POPEYE, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.PIWO_CORONA_W_SAMOCHODZIE)
+then
+    zapytaj(widok, Cecha.PIWO_CORONA_W_SAMOCHODZIE);
+end
+
+rule "Pytanie o unikanie lekarza"
+when
+    Odpowiedz(cecha == Cecha.POPEYE, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.PIWO_CORONA_W_SAMOCHODZIE, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.UNIKANIE_LEKARZA)
+then
+    zapytaj(widok, Cecha.UNIKANIE_LEKARZA);
+end
+
+rule "Pytanie o zrzucenie winy na psa"
+when
+    Odpowiedz(cecha == Cecha.PIWO_CORONA_W_SAMOCHODZIE, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.UNIKANIE_LEKARZA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.WINA_PSA)
+then
+    zapytaj(widok, Cecha.WINA_PSA);
+end
+
+rule "Pytanie o zawód szefa kuchni"
+when
+    Odpowiedz(cecha == Cecha.UNIKANIE_LEKARZA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.WINA_PSA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.SZEF_KUCHNI)
+then
+    zapytaj(widok, Cecha.SZEF_KUCHNI);
+end
+
+rule "Preferencje dotyczące ziemistego smaku"
+when
+    Odpowiedz(cecha == Cecha.WINA_PSA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.SZEF_KUCHNI, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.SMAK_ZIEMI)
+then
+    zapytaj(widok, Cecha.SMAK_ZIEMI);
+end
+
+rule "Pytanie o majonez"
+when
+    Odpowiedz(cecha == Cecha.SZEF_KUCHNI, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.SMAK_ZIEMI, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.MAJONEZ)
+then
+    zapytaj(widok, Cecha.MAJONEZ);
+end
+
+rule "Pytanie o trawienie"
+when
+    Odpowiedz(cecha == Cecha.SMAK_ZIEMI, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.MAJONEZ, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.REGULARNE_TRAWIENIE)
+then
+    zapytaj(widok, Cecha.REGULARNE_TRAWIENIE);
+end
+
+rule "Pytanie o pobyt na Hawajach"
+when
+    Odpowiedz(cecha == Cecha.MAJONEZ, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.REGULARNE_TRAWIENIE, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.POBYT_NA_HAWAJACH)
+then
+    zapytaj(widok, Cecha.POBYT_NA_HAWAJACH);
+end
+
+rule "Pytanie o rodzinę Simpsonów"
+when
+    Odpowiedz(cecha == Cecha.REGULARNE_TRAWIENIE, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.POBYT_NA_HAWAJACH, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.RODZINA_SIMPSONOW)
+then
+    zapytaj(widok, Cecha.RODZINA_SIMPSONOW);
+end
+
+rule "Pytanie o zmianę rozmiaru"
+when
+    Odpowiedz(cecha == Cecha.POBYT_NA_HAWAJACH, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.RODZINA_SIMPSONOW, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.UTRATA_ROZMIAROW)
+then
+    zapytaj(widok, Cecha.UTRATA_ROZMIAROW);
+end
+
+rule "Kto gotuje posiłek"
+when
+    Odpowiedz(cecha == Cecha.RODZINA_SIMPSONOW, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.UTRATA_ROZMIAROW, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.MAMA_GOTUJE)
+then
+    zapytaj(widok, Cecha.MAMA_GOTUJE);
+end
+
+rule "Pytanie o starania gotującej mamy"
+when
+    Odpowiedz(cecha == Cecha.UTRATA_ROZMIAROW, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.TAK)
+    not Odpowiedz(cecha == Cecha.DOBRA_MAMA)
+then
+    zapytaj(widok, Cecha.DOBRA_MAMA);
+end
+
+rule "Smoothie gdy mama nie gotuje"
+when
+    Odpowiedz(cecha == Cecha.UTRATA_ROZMIAROW, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.SMOOTHIE)
+then
+    zapytaj(widok, Cecha.SMOOTHIE);
+end
+
+rule "Wyciskarka zamiast smoothie"
+when
+    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.SMOOTHIE, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.WYCISKARKA)
+then
+    zapytaj(widok, Cecha.WYCISKARKA);
+end
+
+rule "Pytanie o popularność produktów"
+when
+    Odpowiedz(cecha == Cecha.SMOOTHIE, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.WYCISKARKA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.WIARA_W_SZUM)
+then
+    zapytaj(widok, Cecha.WIARA_W_SZUM);
+end
+
+rule "Pytanie o koniec życia"
+when
+    Odpowiedz(cecha == Cecha.WYCISKARKA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.WIARA_W_SZUM, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.KONIEC_ZYCIA)
+then
+    zapytaj(widok, Cecha.KONIEC_ZYCIA);
+end
+
+rule "Pytanie o programy kulinarne"
+when
+    Odpowiedz(cecha == Cecha.WIARA_W_SZUM, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.KONIEC_ZYCIA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.FOOD_NETWORK)
+then
+    zapytaj(widok, Cecha.FOOD_NETWORK);
+end
+
+rule "Pytanie o szybką przekąskę"
+when
+    Odpowiedz(cecha == Cecha.KONIEC_ZYCIA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.FOOD_NETWORK, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.SZYBKA_PRZEKASKA)
+then
+    zapytaj(widok, Cecha.SZYBKA_PRZEKASKA);
+end
+
+rule "Pytanie o randkę"
+when
+    Odpowiedz(cecha == Cecha.FOOD_NETWORK, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.SZYBKA_PRZEKASKA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.RANDKA)
+then
+    zapytaj(widok, Cecha.RANDKA);
+end
+
+rule "Rozpoznawanie produktu ze zdjęcia"
+when
+    Odpowiedz(cecha == Cecha.SZYBKA_PRZEKASKA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.RANDKA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.ROZPOZNAJE_PRODUKT)
+then
+    zapytaj(widok, Cecha.ROZPOZNAJE_PRODUKT);
+    widok.illustration("/images/rabarbar.png");
+end
+
+rule "Pytanie o najlepszy owoc"
+when
+    Odpowiedz(cecha == Cecha.RANDKA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.ROZPOZNAJE_PRODUKT, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.NAJLEPSZY_OWOC)
+then
+    zapytaj(widok, Cecha.NAJLEPSZY_OWOC);
+end
+
+rule "Pytanie o najlepsze warzywo"
+when
+    Odpowiedz(cecha == Cecha.ROZPOZNAJE_PRODUKT, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.NAJLEPSZY_OWOC, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.NAJLEPSZE_WARZYWO)
+then
+    zapytaj(widok, Cecha.NAJLEPSZE_WARZYWO);
+end
+
+rule "Pytanie o przedsiębiorczość"
+when
+    Odpowiedz(cecha == Cecha.NAJLEPSZY_OWOC, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.NAJLEPSZE_WARZYWO, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.PRZEDSIEBIORCZA_MLODZIEZ)
+then
+    zapytaj(widok, Cecha.PRZEDSIEBIORCZA_MLODZIEZ);
+end
+
+rule "Pytanie o sos do makaronu"
+when
+    Odpowiedz(cecha == Cecha.NAJLEPSZE_WARZYWO, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.PRZEDSIEBIORCZA_MLODZIEZ, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.SOS_DO_MAKARONU)
+then
+    zapytaj(widok, Cecha.SOS_DO_MAKARONU);
 end
