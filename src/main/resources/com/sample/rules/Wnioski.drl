@@ -142,17 +142,15 @@ then
     insert(new Rekomendacja(Arrays.asList("Seler", "Ziemniaki", "Grejpfrut")));
 end
 
-rule "Brukselka i brokuły gdy mama chce dobrze wypaść"
+rule "gdy mama chce dobrze wypaść"
 when
-    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.TAK)
     Odpowiedz(cecha == Cecha.DOBRA_MAMA, wybor == Wybor.TAK)
 then
     insert(new Rekomendacja(Arrays.asList("Brukselka", "Brokuły")));
 end
 
-rule "Fasolka i ziemniaki gdy mama nie próbuje zaimponować"
+rule "gdy mama nie próbuje zaimponować"
 when
-    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.TAK)
     Odpowiedz(cecha == Cecha.DOBRA_MAMA, wybor == Wybor.NIE)
 then
     insert(new Rekomendacja(Arrays.asList("Fasolka", "Ziemniaki")));
@@ -160,7 +158,6 @@ end
 
 rule "Owoce do smoothie"
 when
-    Odpowiedz(cecha == Cecha.MAMA_GOTUJE, wybor == Wybor.NIE)
     Odpowiedz(cecha == Cecha.SMOOTHIE, wybor == Wybor.TAK)
 then
     insert(new Rekomendacja(Arrays.asList("Owoce jagodowe", "Kiwi")));

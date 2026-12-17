@@ -40,7 +40,7 @@ public final class App implements AutoCloseable {
     public static void main(String[] args) {
         try {
             KieContainer container = KieServices.Factory.get().getKieClasspathContainer();
-            container.getKieBase("rules"); // Compile the rules before starting Swing.
+            container.getKieBase("rules");
             SwingUtilities.invokeLater(() -> {
                 SwingView view = new SwingView();
                 App app = new App(container, view);

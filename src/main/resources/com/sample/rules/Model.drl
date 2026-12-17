@@ -36,7 +36,7 @@ declare enum Cecha
     FOOD_NETWORK("Czy oglądasz programy kulinarne (Food Network)?"),
     SZYBKA_PRZEKASKA("Czy potrzebujesz szybkiej przekąski?"),
     RANDKA("Czy jesteś na randce?"),
-    ROZPOZNAJE_PRODUKT("Czy wiesz, co to jest?\nRabarbar"),
+    ROZPOZNAJE_PRODUKT("Czy wiesz, co to jest?"),
     NAJLEPSZY_OWOC("Czy chcesz najlepszy owoc na świecie?"),
     NAJLEPSZE_WARZYWO("Czy chcesz najlepsze warzywo na świecie?"),
     PRZEDSIEBIORCZA_MLODZIEZ("Czy jesteś przedsiębiorczym młodym człowiekiem?"),
