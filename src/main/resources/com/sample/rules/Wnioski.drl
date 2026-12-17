@@ -1,0 +1,66 @@
+package com.sample.rules
+
+import java.util.Arrays
+
+rule "Daikon w Japonii"
+when
+    Odpowiedz(cecha == Cecha.POBYT_W_JAPONII, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Rzodkiew daikon")));
+end
+
+rule "Zamienniki mięsa"
+when
+    Odpowiedz(cecha == Cecha.BRAKUJE_MIESA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Grzyby portobello", "Bakłażan")));
+end
+
+rule "Letnie owoce"
+when
+    Odpowiedz(cecha == Cecha.LATO, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Melon kantalupa", "Melon miodowy", "Arbuz")));
+end
+
+rule "Produkty na Święto Dziękczynienia"
+when
+    Odpowiedz(cecha == Cecha.SWIETO_DZIEKCZYNIENIA, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Bataty", "Żurawina")));
+end
+
+rule "Szparagi przy tolerancji zapachu siarki"
+when
+    Odpowiedz(cecha == Cecha.PRZESZKADZA_ZAPACH_SIARKI, wybor == Wybor.NIE)
+then
+    insert(new Rekomendacja(Arrays.asList("Szparagi")));
+end
+
+rule "Dynie na Halloween"
+when
+    Odpowiedz(cecha == Cecha.HALLOWEEN, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Dynia zwyczajna", "Dynia piżmowa")));
+end
+
+rule "Marchew przy słabym wzroku"
+when
+    Odpowiedz(cecha == Cecha.SLABY_WZROK, wybor == Wybor.TAK)
+then
+    insert(new Rekomendacja(Arrays.asList("Marchew")));
+end
+
+rule "Pokaż rekomendację"
+when
+    Rekomendacja($produkty : produkty)
+then
+    widok.result($produkty);
+end
+
+rule "Koniec prototypu"
+when
+    Odpowiedz(cecha == Cecha.SLABY_WZROK, wybor == Wybor.NIE)
+then
+    widok.message("Dalsza część tej ścieżki nie jest jeszcze dostępna.");
+end

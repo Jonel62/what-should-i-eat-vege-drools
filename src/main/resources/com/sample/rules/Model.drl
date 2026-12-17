@@ -1,0 +1,41 @@
+package com.sample.rules
+
+import com.sample.DialogView
+import java.util.List
+import java.util.LinkedHashMap
+
+global DialogView widok
+
+declare enum Cecha
+    POBYT_W_JAPONII("Jesteś w Japonii?"),
+    BRAKUJE_MIESA("Brakuje Ci mięsa?"),
+    LATO("Czy jest lato?"),
+    SWIETO_DZIEKCZYNIENIA("Czy dziś jest Święto Dziękczynienia?"),
+    PRZESZKADZA_ZAPACH_SIARKI("Czy przeszkadza Ci zapach siarki w moczu?"),
+    HALLOWEEN("Czy dziś jest Halloween?"),
+    SLABY_WZROK("Masz słaby wzrok?");
+
+    pytanie : String
+end
+
+declare enum Wybor
+    TAK("Tak"), NIE("Nie");
+
+    etykieta : String
+end
+
+declare Odpowiedz
+    cecha : Cecha
+    wybor : Wybor
+end
+
+declare Rekomendacja
+    produkty : List
+end
+
+function void zapytaj(DialogView widok, Cecha cecha) {
+    LinkedHashMap<String, Object> opcje = new LinkedHashMap<String, Object>();
+    opcje.put(Wybor.TAK.getEtykieta(), new Odpowiedz(cecha, Wybor.TAK));
+    opcje.put(Wybor.NIE.getEtykieta(), new Odpowiedz(cecha, Wybor.NIE));
+    widok.question(cecha.getPytanie(), opcje);
+}

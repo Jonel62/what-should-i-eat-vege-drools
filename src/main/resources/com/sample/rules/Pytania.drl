@@ -1,0 +1,61 @@
+package com.sample.rules
+
+rule "Pytanie o pobyt w Japonii"
+when
+    not Odpowiedz(cecha == Cecha.POBYT_W_JAPONII)
+then
+    zapytaj(widok, Cecha.POBYT_W_JAPONII);
+end
+
+rule "Pytanie o mięso poza Japonią"
+when
+    Odpowiedz(cecha == Cecha.POBYT_W_JAPONII, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.BRAKUJE_MIESA)
+then
+    zapytaj(widok, Cecha.BRAKUJE_MIESA);
+end
+
+rule "Sezon poza Japonią bez potrzeby zastąpienia mięsa"
+when
+    Odpowiedz(cecha == Cecha.POBYT_W_JAPONII, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.BRAKUJE_MIESA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.LATO)
+then
+    zapytaj(widok, Cecha.LATO);
+end
+
+rule "Święto Dziękczynienia poza sezonem letnim"
+when
+    Odpowiedz(cecha == Cecha.BRAKUJE_MIESA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.LATO, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.SWIETO_DZIEKCZYNIENIA)
+then
+    zapytaj(widok, Cecha.SWIETO_DZIEKCZYNIENIA);
+end
+
+rule "Tolerancja zapachu siarki poza latem i Świętem Dziękczynienia"
+when
+    Odpowiedz(cecha == Cecha.LATO, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.SWIETO_DZIEKCZYNIENIA, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.PRZESZKADZA_ZAPACH_SIARKI)
+then
+    zapytaj(widok, Cecha.PRZESZKADZA_ZAPACH_SIARKI);
+end
+
+rule "Halloween po wykluczeniu szparagów"
+when
+    Odpowiedz(cecha == Cecha.SWIETO_DZIEKCZYNIENIA, wybor == Wybor.NIE)
+    Odpowiedz(cecha == Cecha.PRZESZKADZA_ZAPACH_SIARKI, wybor == Wybor.TAK)
+    not Odpowiedz(cecha == Cecha.HALLOWEEN)
+then
+    zapytaj(widok, Cecha.HALLOWEEN);
+end
+
+rule "Pytanie o wzrok po wykluczeniu szparagów i dyni"
+when
+    Odpowiedz(cecha == Cecha.PRZESZKADZA_ZAPACH_SIARKI, wybor == Wybor.TAK)
+    Odpowiedz(cecha == Cecha.HALLOWEEN, wybor == Wybor.NIE)
+    not Odpowiedz(cecha == Cecha.SLABY_WZROK)
+then
+    zapytaj(widok, Cecha.SLABY_WZROK);
+end
